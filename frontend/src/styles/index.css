@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    background-color: #f4f7fb;
+    color: #102a43;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .dc-card {
+    @apply bg-white border border-slate-200/90 rounded-xl shadow-card;
+  }
+
+  .dc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1769AA] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#13568D] focus:outline-none focus:ring-2 focus:ring-[#1769AA]/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .dc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[#102A43] shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#1769AA]/30 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .dc-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#DC4545] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#B93535] focus:outline-none focus:ring-2 focus:ring-[#DC4545]/40 disabled:opacity-50;
+  }
+
+  .dc-input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#102A43] placeholder:text-slate-400 focus:border-[#1769AA] focus:outline-none focus:ring-2 focus:ring-[#1769AA]/20;
+  }
+
+  .dc-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5;
+  }
+}
+
+/* Leaflet map refinements */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.14);
+}

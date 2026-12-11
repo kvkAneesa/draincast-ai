@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: draincast-ai-backend
+    env: node
+    rootDir: backend
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_IN_MEMORY_DB
+        value: "false"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: draincast-ai-intelligence
+          property: hostport
+      - key: ENABLE_DEMO_MODE
+        value: "false"
+
+  - type: web
+    name: draincast-ai-intelligence
+    env: python
+    rootDir: ai-service
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AI_ENV
+        value: production
+      - key: AI_CORS_ORIGINS
+        sync: false
+      - key: EXTERNAL_AI_API_KEY
+        sync: false
+      - key: VISION_MODEL_PATH
+        sync: false
